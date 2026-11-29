@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  {# The page's name in the tab: a "page_title" in the page's data file (the
+  {# The page's name in the tab: a "page_title" in the page's data file, else
+     its product, else its menu label. #}
   {% set page_data = data[data.section] if data[data.section] is mapping else {} %}
   {% set page_name = page_data.page_title or (data.product.name if data.product else data.labels.get(data.section, data.section | title)) %}
   <title>
@@ -28,9 +29,13 @@
     "loop": "LOOP: high-entropy materials from the laboratory, the literature and computation, in one place. Synthesis recipes, experiments and published results, with first-principles calculations from CHAOS. From the Entropy for Energy Laboratory at Johns Hopkins University.",
     "chaos": "CHAOS, the first database of first-principles calculations dedicated to high-entropy oxides: disordered oxides as ensembles of relaxed DFT supercells, formability and disorder descriptors, and ordered reference oxides. From the Entropy for Energy Laboratory at Johns Hopkins University.",
     "tools": "Databases, data platforms and analysis tools built by the Entropy for Energy Laboratory at Johns Hopkins University: CHAOS, LOOP, the Synthesizability Game and XRD Phase ID.",
+    "fusion-mirrors": "Fusion Mirrors: calculated optical spectra, individual wavelength queries, and method references from the Entropy for Energy Laboratory.",
     "synthesizability-game": "Synthesizability Game: choose elements for the two cation sites of a high-entropy nuclear waste form and see whether the composition is predicted to be synthesizable. From the Entropy for Energy Laboratory at Johns Hopkins University.",
   } %}
-  {% set description = descriptions.get(data.section, descriptions["home"]) %}
+  {# A page may carry its own description, indexing, host and width in its data
+     file: "page": {"description", "private", "tools", "wide"}. #}
+  {% set page_opts = page_data.page if page_data.page is mapping else {} %}
+  {% set description = page_opts.description or descriptions.get(data.section, descriptions["home"]) %}
   {% set page_title = "Entropy for Energy Laboratory | Johns Hopkins" if data.section == "home" else page_name ~ " | Entropy for Energy Laboratory | Johns Hopkins" %}
   <meta name="description" content="{{ description }}">
   <meta property="og:type" content="website">
@@ -41,7 +46,7 @@
      under Data and Tools on s4e.ai and under Teaching on the lab site, and the
      lab copy is the canonical one. #}
   {% set tools_pages = ["tools", "chaos", "loop", "fusion-mirrors"] %}
-  {% set canonical_host = "https://s4e.ai/" if data.section in tools_pages else "https://entropy4energy.ai/" %}
+  {% set canonical_host = "https://s4e.ai/" if data.section in tools_pages or page_opts.tools else "https://entropy4energy.ai/" %}
   {% set canonical_url = canonical_host ~ ("" if data.section == "home" else data.section) %}
   {# CHAOS and LOOP have hosts of their own: their data files name the address. #}
   {% if data[data.section] is mapping and data[data.section].canonical %}{% set canonical_url = data[data.section].canonical %}{% endif %}
@@ -105,9 +110,6 @@
   {# Unpublished: s4e.ai serves dev at its root and robots.txt
      allows /, so this page needs the meta tag, not a Disallow
      line. Remove when the data are released. #}
-  {# The CHAOS system and material pages are for signed-in accounts: nothing to
-     index, and the system or material in the address stays out of Google Analytics (the gate keeps
-     its own usage record). #}
   {% set private_pages = ["fusion-mirrors", "404"] %}
   {# Every page reserves text and data mining (TDMRep) and AI use (noai,
      noimageai), with one robots tag a page: CHAOS's terms on model
@@ -117,12 +119,12 @@
   {% if data.terms_url %}
   <meta name="tdm-policy" content="{{ data.terms_url }}">
   {% endif %}
-  {% if data.section in private_pages %}
+  {% if data.section in private_pages or page_opts.private %}
   <meta name="robots" content="noindex, nofollow, noai, noimageai">
   {% else %}
   <meta name="robots" content="noai, noimageai">
   {% endif %}
-  {% if data.section not in private_pages %}
+  {% if data.section not in private_pages and not page_opts.private %}
   <!-- Google tag (gtag.js). The queue is set up here and the tag itself is
        fetched after load, so its 159 KB and its main-thread work stay off the
        critical path. Events recorded before it arrives are replayed. -->
@@ -164,8 +166,9 @@
       })();
     </script>
   {% endif %}
-  {# The Latest News card is on every page except News itself and the CHAOS
-  {% set with_sidebar = data.section not in ["news"] %}
+  {# The Latest News card is on every page except News itself and pages that
+     need the width ("wide"). #}
+  {% set with_sidebar = data.section not in ["news"] and not page_opts.wide %}
   <div class="main-content-wrapper{% if not with_sidebar %} no-sidebar{% endif %}">
     <main class="content-block">
       {% block content %}{% endblock %}

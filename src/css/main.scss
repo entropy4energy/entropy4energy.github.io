@@ -821,6 +821,7 @@ h2 {
   border-top: 3px solid $color-main-5;
   padding: 0.8rem 1rem 0.9rem;
 
+  // a tile that is a link
   &[href] {
     color: inherit;
     display: block;
@@ -858,7 +859,6 @@ h2 {
   font-size: 0.9rem;
   margin: 0 0 1.25rem;
 }
-
 
 .chaos-account {
   color: $color-muted;
@@ -1954,7 +1954,6 @@ a.ptable-cell {
     gap: 0.6rem;
   }
 
-
   .chaos-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
@@ -1986,7 +1985,6 @@ a.ptable-cell {
     margin: 0.15rem 0 0;
   }
 }
-
 
 @media (max-width: 600px) {
   .chaos-offer {

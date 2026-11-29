@@ -9,8 +9,11 @@ TERMS_URL is set.
 
     python3 -m unittest tests/test_reservations.py      from the repository root
 """
+import json
 import re
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -62,6 +65,7 @@ class Pages(unittest.TestCase):
 
     def test_one_robots_tag_on_every_page(self):
         for section, want in [("tools", "noai, noimageai"), ("research", "noai, noimageai"),
+                              ("fusion-mirrors", "noindex, nofollow, noai, noimageai")]:
             with self.subTest(section=section):
                 html = build.build_html(section)
                 self.assertEqual(self.metas(html, "robots"), [want])
@@ -78,3 +82,46 @@ class Pages(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PageOptions(unittest.TestCase):
+    """A page's own data file can set "page": {"description", "private", "tools", "wide"} (2026-11-28): a page
+    added by another build is kept out of search and analytics, and gets its description, host and width,
+    without this repository naming it."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        src = Path(build.__file__).resolve().parent
+        shutil.copytree(src / "data", self.dir / "data")
+        shutil.copytree(src / "templates", self.dir / "templates")
+        (self.dir / "templates" / "probe.html").write_text('{% extends "base.html" %}{% block content %}<p>probe</p>{% endblock %}')
+        self.old = build.DATA_DIR, build.TEMPLATE_DIR
+        build.DATA_DIR, build.TEMPLATE_DIR = self.dir / "data", self.dir / "templates"
+
+    def tearDown(self):
+        build.DATA_DIR, build.TEMPLATE_DIR = self.old
+        shutil.rmtree(self.dir)
+
+    def page(self, opts):
+        (self.dir / "data" / "probe.json").write_text(json.dumps({"page": opts}))
+        return build.build_html("probe")
+
+    def test_private(self):
+        html = self.page({"private": True})
+        self.assertEqual(re.findall(r'<meta name="robots" content="([^"]*)">', html), ["noindex, nofollow, noai, noimageai"])
+        self.assertNotIn("googletagmanager", html)
+        self.assertNotIn("gtag(", html)
+
+    def test_not_private(self):
+        html = self.page({})
+        self.assertEqual(re.findall(r'<meta name="robots" content="([^"]*)">', html), ["noai, noimageai"])
+        self.assertIn("gtag(", html)
+
+    def test_description_host_width(self):
+        html = self.page({"description": "A probe page.", "tools": True, "wide": True})
+        self.assertIn('<meta name="description" content="A probe page.">', html)
+        self.assertIn('<link rel="canonical" href="https://s4e.ai/probe">', html)
+        self.assertIn("no-sidebar", html)
+        plain = self.page({})
+        self.assertIn('<link rel="canonical" href="https://entropy4energy.ai/probe">', plain)
+        self.assertNotIn("no-sidebar", plain)
