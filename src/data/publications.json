@@ -1,6 +1,23 @@
 {
   "journal": [
     {
+      "status": "press",
+      "year": 2026,
+      "title": "Hierarchical Inverted/Normal Cobalt Ferrite Nano-Chessboard",
+      "authors": [
+        "A.&nbsp;Lisfi",
+        "L.&nbsp;G.&nbsp;Salamanca-Riba",
+        "S.&nbsp;Pokharel",
+        "G.&nbsp;Qiu",
+        "X.&nbsp;Xu",
+        "K.&nbsp;J.&nbsp;T.&nbsp;Livi",
+        "C.&nbsp;Oses",
+        "M.&nbsp;Wuttig"
+      ],
+      "journal": "APL Materials",
+      "open_access": true
+    },
+    {
       "status": "published",
       "year": 2026,
       "title": "Editorial: &quot;High-Entropy Materials&quot;",
