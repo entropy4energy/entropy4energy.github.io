@@ -19,7 +19,12 @@
     ],
     "flyer": "oses_ad_postdoc_202610",
     "instructions": "Graduate students near the completion of their Ph.D. are welcome to apply. Please provide your anticipated defense date and expected graduation date under Qualification B. Submit a single PDF file via <a href=\"https://apply.interfolio.com/194366\" target=\"_blank\">Interfolio</a> named &quot;<i>Lastname</i>_<i>Firstname</i>_S4E_202610.pdf&quot; containing a cover letter, CV, and contact information for 3 references. The cover letter should address each point of the qualifications list explicitly (<i>i.e.</i>, A, B, C, ...). Provide ample examples and details where possible. Applications without explicit responses will not be reviewed. OPTIONAL: DOIs for 3 recent and relevant publications can be included at the end of the packet. Questions can be sent to the <i>S4E</i> team (s4e-admissions at jhu.edu); subject line must contain &quot;S4E Post-Doc&quot;.",
-    "archived": false
+    "close": [
+      2026,
+      11,
+      30
+    ],
+    "archived": true
   },
   {
     "open": [
