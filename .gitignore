@@ -12,3 +12,5 @@ local-data/
 review-output/
 .env
 .env.*
+.release-build-*/
+.release-copy-*/
