@@ -17,6 +17,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  release_tests:
+    name: Publication integrity tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout proposed code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run publication regressions
+        run: python3 -m unittest discover -s tests -p 'test_release_tree.py' -v
+      - name: Install build dependencies
+        run: make install-packages
+      - name: Build in an empty directory and verify manifest
+        run: |
+          python3 tools/release_tree.py build
+          python3 tools/release_tree.py verify dist
   build:
     name: Build website
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
@@ -37,6 +55,7 @@ jobs:
             if [ -e "$f" ]; then echo "::error::$f is on main; CHAOS, LOOP and Fusion Mirror are unpublished" && exit 1; fi
           done
           make install-packages
+          make clean
           make
           cp -r dist/ main_dist
         shell: bash
@@ -45,6 +64,7 @@ jobs:
         run: |
           git checkout dev
           make install-packages
+          make clean
           make
           cp -r dist/ main_dist/__dev__
         shell: bash
@@ -66,7 +86,7 @@ jobs:
   deploy:
     name: Deploy website
     if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' }}
-    needs: build
+    needs: [build, release_tests]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
