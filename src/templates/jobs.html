@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% macro job_html(job) %}
-    <div class="job">
+    <div class="job"{% if job.id %} data-job="{{ job.id }}"{% endif %}>
       <div class="job-date">
         <div class="job-date-open">Opens: <span class="job-date-open-text">{{ job.open }}</span></div>
         {% if job.close %}
@@ -53,8 +53,12 @@
       Mr. Ross Adam (radam2 AT jh.edu).
     </p>
     <p>
-      <b>Postdoctoral researchers.</b> Postdoctoral hiring for this round is
-      closed.
+      <b>Postdoctoral researchers.</b>
+      {% set join_notes = data.jobs | selectattr("join_note") | selectattr("status", "equalto", "Open") | list %}
+      {% for job in join_notes %}
+        <span class="job-join-note" data-job="{{ job.id }}">{{ job.join_note }}</span>
+      {% endfor %}
+      <span class="job-join-closed"{% if join_notes %} hidden{% endif %}>Postdoctoral hiring is currently closed.</span>
     </p>
     <p>
       <b>Undergraduate and master&#8217;s students.</b> Current Johns Hopkins

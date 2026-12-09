@@ -1,5 +1,25 @@
 [
   {
+    "id": "dsai_2027",
+    "open": [
+      2026,
+      11,
+      9
+    ],
+    "close": [
+      2026,
+      12,
+      11
+    ],
+    "title": "Johns Hopkins DSAI Postdoctoral Fellowship",
+    "join_note": "Candidates interested in joining the <i>S4E</i> Lab can apply through the Johns Hopkins DSAI Postdoctoral Fellowship Program; see the posting below. Other postdoctoral openings are currently closed.",
+    "description": "The <i>S4E</i> Lab welcomes applicants interested in computational materials science, materials informatics, and AI-driven materials discovery through the Johns Hopkins Data Science and AI Institute (DSAI) Postdoctoral Fellowship Program.</p><p>Fellows join an interdisciplinary research community and receive a competitive salary ($63,480–$100,000), an academic travel stipend, mentoring, and access to computing resources.</p><p>The two-year fellowship begins in fall 2027, with annual appointments subject to satisfactory performance and continued funding.",
+    "quals": [
+      "Ph.D. in a related field."
+    ],
+    "instructions": "Apply through <a href=\"https://apply.interfolio.com/196237\" target=\"_blank\" rel=\"noopener\">Interfolio</a> by December 11, 2026, at 11:59 PM ET.</p><p>Candidates interested in joining the <i>S4E</i> Lab should name Prof. Oses as their prospective mentor.</p><p>The application requires:</p><ul><li>Cover letter</li><li>CV</li><li>Research statement (one to two pages preferred)</li><li>Two reference letters</li></ul><p>For further information, visit the <a href=\"https://ai.jhu.edu/careers/postdoctoral-fellowship-program/\" target=\"_blank\" rel=\"noopener\">DSAI Postdoctoral Fellowship Program website</a>. Questions about the program can be directed to ai AT jhu.edu."
+  },
+  {
     "open": [
       2026,
       10,
