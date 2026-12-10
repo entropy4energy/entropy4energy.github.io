@@ -4,9 +4,10 @@ import hashlib
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from jinja2 import Environment, FileSystemLoader
 
@@ -130,28 +131,58 @@ def process_home(data: dict[str, Any]):
     data["slideshow_publications"] = slides
 
 
-def process_jobs(data: dict[str, Any]):
-    # Status is decided here at build time (archived, or closing date passed);
-    # jobs.js only flips a posting to Closed if its date passes after the build.
-    # Archived postings lose their external application links (Interfolio and
-    # program portals expire), keeping the link text; local flyers stay.
-    ext_link = re.compile(r'<a\s[^>]*href="(?:https?:)?//[^"]*"[^>]*>(.*?)</a>', re.S)
-    today = date.today()
+# Jobs deadlines are Eastern Time: a posting stays open through the end of its
+# closing day in Baltimore, wherever the site is built or read.
+JOBS_TZ = ZoneInfo("America/New_York")
+# Application portals. A link to one of these is an application link: it goes
+# when the posting closes, and other links (program pages) stay. Before a
+# posting that applies through another portal is published, add that host here;
+# a host missing from this list keeps its application link live after the
+# deadline. project_notes.md (Jobs page) has the rest of the closing rule.
+APPLICATION_HOSTS = ("apply.interfolio.com", "etap.nsf.gov")
+EXT_LINK = re.compile(r'<a\s[^>]*href="(?:https?:)?//[^"]*"[^>]*>(?P<text>.*?)</a>', re.S)
+APPLY_LINK = re.compile(
+    r'<a\s(?P<attrs>[^>]*href="(?:https?:)?//(?:'
+    + "|".join(re.escape(h) for h in APPLICATION_HOSTS)
+    + r')[/"][^>]*)>(?P<text>.*?)</a>', re.S)
+
+
+def job_close_moment(close: list[int]) -> datetime:
+    """The moment a posting closes: midnight Eastern Time after its closing day."""
+    return datetime(*close, tzinfo=JOBS_TZ) + timedelta(days=1)
+
+
+def process_jobs(data: dict[str, Any], now: datetime | None = None):
+    # The status is decided here, once: closed when archived or when the close
+    # moment (job_close_moment) has passed. The close moment goes into the page
+    # as data-close, and jobs.js closes a posting whose moment passes after the
+    # build, the same way. A closed posting loses its application links
+    # (APPLY_LINK), keeping the link text; jobs.js removes the ones marked
+    # data-apply. Archived postings also lose every other external link, since
+    # old program pages expire; local flyers stay. Archival only decides where a
+    # posting is listed.
+    now = now or datetime.now(timezone.utc)
     for job in data["jobs"]:
         close = job.get("close")
-        closed = bool(job.get("archived")) or (close is not None and date(*close) < today)
+        close_at = job_close_moment(close) if close else None
+        if close_at:
+            job["close_at"] = close_at.isoformat()
+        closed = bool(job.get("archived")) or (close_at is not None and close_at <= now)
         job["status"] = "Closed" if closed else "Open"
         job["open"] = format_date(job["open"])
         if close:
             job["close"] = format_date(close)
-        if job.get("archived"):
-            for field in ("description", "instructions"):
-                text = job.get(field) or ""
-                stripped, n = ext_link.subn(r"\1", text)
-                if n:
-                    job[field] = stripped
-                    job["links_removed"] = True
-            job["quals"] = [ext_link.sub(r"\1", q) for q in job.get("quals", [])]
+        if not closed:
+            pattern, repl = APPLY_LINK, r"<a data-apply \g<attrs>>\g<text></a>"
+        elif job.get("archived"):
+            pattern, repl = EXT_LINK, r"\g<text>"
+        else:
+            pattern, repl = APPLY_LINK, r"\g<text>"
+        for field in ("description", "instructions"):
+            if job.get(field):
+                job[field] = pattern.sub(repl, job[field])
+        if job.get("quals"):
+            job["quals"] = [pattern.sub(repl, q) for q in job["quals"]]
 
 
 def process_publications(data: dict[str, Any]):
