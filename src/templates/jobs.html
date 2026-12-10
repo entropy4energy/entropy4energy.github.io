@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% macro job_html(job) %}
-    <div class="job"{% if job.id %} data-job="{{ job.id }}"{% endif %}>
+    <div class="job"{% if job.id %} data-job="{{ job.id }}"{% endif %}{% if job.close_at %} data-close="{{ job.close_at }}"{% endif %}>
       <div class="job-date">
         <div class="job-date-open">Opens: <span class="job-date-open-text">{{ job.open }}</span></div>
         {% if job.close %}
@@ -16,20 +16,23 @@
             <span class="job-description-flyer">(<a href="media/jobs/{{ job.flyer }}.pdf" download="{{ job.flyer}}.pdf" target="_blank" rel="noopener">PDF</a>)</span>
           {% endif %}
         </h2>
+        {% if job.status == "Closed" or job.close_at %}
+          <p class="job-closed-note"{% if job.status != "Closed" %} hidden{% endif %}>This posting is closed.</p>
+        {% endif %}
         <p>{{ job.description }}</p>
-        <h3>Qualifications</h3>
-        <p>
+        {% set quals = (job.quals or []) | map("trim") | select | list %}
+        {% if quals %}
+          <h3>Qualifications</h3>
           <ol type="A">
-            {% for qual in job.quals %}
+            {% for qual in quals %}
               <li>{{ qual }}</li>
             {% endfor %}
           </ol>
-        </p>
-        <h3>Application Instructions</h3>
-        {% if job.links_removed %}
-          <p class="job-closed-note">This posting is closed; its application links have been removed.</p>
         {% endif %}
-        <p>{{ job.instructions }}</p>
+        {% if job.instructions %}
+          <h3>Application Instructions</h3>
+          <p>{{ job.instructions }}</p>
+        {% endif %}
       </div>
     </div>
 {% endmacro %}
