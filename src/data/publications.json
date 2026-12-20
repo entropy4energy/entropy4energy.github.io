@@ -1,23 +1,6 @@
 {
   "journal": [
     {
-      "status": "press",
-      "year": 2026,
-      "title": "Hierarchical Inverted/Normal Cobalt Ferrite Nano-Chessboard",
-      "authors": [
-        "A.&nbsp;Lisfi",
-        "L.&nbsp;G.&nbsp;Salamanca-Riba",
-        "S.&nbsp;Pokharel",
-        "G.&nbsp;Qiu",
-        "X.&nbsp;Xu",
-        "K.&nbsp;J.&nbsp;T.&nbsp;Livi",
-        "C.&nbsp;Oses",
-        "M.&nbsp;Wuttig"
-      ],
-      "journal": "APL Materials",
-      "open_access": true
-    },
-    {
       "status": "published",
       "year": 2026,
       "title": "Editorial: &quot;High-Entropy Materials&quot;",
@@ -89,6 +72,31 @@
       "ris": "TY  - JOUR\nAU  - Xu, Xiao\nAU  - Han, Guangshuai\nAU  - Li, Tianhao\nAU  - Hu, Jiayue\nAU  - Qiu, Guotao\nAU  - Tseng, Shao-Yu\nAU  - Han, Gyeong H.\nAU  - Dupuy, Alexander\nAU  - Hall, A. Shoji\nAU  - Oses, Corey\nTI  - Stabilizing Iodine in Pyrochlore: Toward New Nuclear Waste Forms\nJO  - Precision Chemistry\nJF  - Precision Chemistry\nVL  - 4\nIS  - 8\nSP  - 1211\nEP  - 1224\nPY  - 2026\nDO  - 10.1021/prechem.5c00467\nUR  - https://doi.org/10.1021/prechem.5c00467\nER  -",
       "csl": "{\n \"type\": \"article-journal\",\n \"title\": \"Stabilizing Iodine in Pyrochlore: Toward New Nuclear Waste Forms\",\n \"author\": [\n  {\"family\": \"Xu\", \"given\": \"Xiao\"},\n  {\"family\": \"Han\", \"given\": \"Guangshuai\"},\n  {\"family\": \"Li\", \"given\": \"Tianhao\"},\n  {\"family\": \"Hu\", \"given\": \"Jiayue\"},\n  {\"family\": \"Qiu\", \"given\": \"Guotao\"},\n  {\"family\": \"Tseng\", \"given\": \"Shao-Yu\"},\n  {\"family\": \"Han\", \"given\": \"Gyeong H.\"},\n  {\"family\": \"Dupuy\", \"given\": \"Alexander\"},\n  {\"family\": \"Hall\", \"given\": \"A. Shoji\"},\n  {\"family\": \"Oses\", \"given\": \"Corey\"}\n ],\n \"issued\": {\"date-parts\": [[2026]]},\n \"container-title\": \"Precision Chemistry\",\n \"volume\": \"4\",\n \"issue\": \"8\",\n \"page\": \"1211-1224\",\n \"DOI\": \"10.1021/prechem.5c00467\"\n}",
       "enw": "%0 Journal Article\n%A Xu, Xiao\n%A Han, Guangshuai\n%A Li, Tianhao\n%A Hu, Jiayue\n%A Qiu, Guotao\n%A Tseng, Shao-Yu\n%A Han, Gyeong H.\n%A Dupuy, Alexander\n%A Hall, A. Shoji\n%A Oses, Corey\n%T Stabilizing Iodine in Pyrochlore: Toward New Nuclear Waste Forms\n%J Precision Chemistry\n%V 4\n%N 8\n%P 1211-1224\n%D 2026\n%R 10.1021/prechem.5c00467"
+    },
+    {
+      "status": "published",
+      "year": 2026,
+      "title": "Hierarchical Inverted/Normal Cobalt Ferrite Nano-Chessboard",
+      "authors": [
+        "A.&nbsp;Lisfi",
+        "L.&nbsp;G.&nbsp;Salamanca-Riba",
+        "S.&nbsp;Pokharel",
+        "G.&nbsp;Qiu",
+        "X.&nbsp;Xu",
+        "K.&nbsp;J.&nbsp;T.&nbsp;Livi",
+        "C.&nbsp;Oses",
+        "M.&nbsp;Wuttig"
+      ],
+      "journal": "APL Materials",
+      "volume": "14",
+      "pages": "121105",
+      "doi": "10.1063/5.0361237",
+      "filename": "10.1063_5.0361237",
+      "open_access": true,
+      "bibtex": "@article{lisfi2026hierarchical,\n  author  = {Lisfi, Abdellah and Salamanca-Riba, Lourdes~G. and Pokharel, Sabin and Qiu, Guotao and Xu, Xiao and Livi, Kenneth~J.~T. and Oses, Corey and Wuttig, Manfred},\n  title   = {Hierarchical Inverted/Normal Cobalt Ferrite Nano-Chessboard},\n  journal = {APL Materials},\n  volume  = {14},\n  pages   = {121105},\n  year    = {2026},\n  doi     = {10.1063/5.0361237}\n}",
+      "ris": "TY  - JOUR\nAU  - Lisfi, Abdellah\nAU  - Salamanca-Riba, Lourdes G.\nAU  - Pokharel, Sabin\nAU  - Qiu, Guotao\nAU  - Xu, Xiao\nAU  - Livi, Kenneth J. T.\nAU  - Oses, Corey\nAU  - Wuttig, Manfred\nTI  - Hierarchical Inverted/Normal Cobalt Ferrite Nano-Chessboard\nJO  - APL Materials\nJF  - APL Materials\nVL  - 14\nSP  - 121105\nPY  - 2026\nDO  - 10.1063/5.0361237\nUR  - https://doi.org/10.1063/5.0361237\nER  -",
+      "csl": "{\n \"type\": \"article-journal\",\n \"title\": \"Hierarchical Inverted/Normal Cobalt Ferrite Nano-Chessboard\",\n \"author\": [\n  {\"family\": \"Lisfi\", \"given\": \"Abdellah\"},\n  {\"family\": \"Salamanca-Riba\", \"given\": \"Lourdes G.\"},\n  {\"family\": \"Pokharel\", \"given\": \"Sabin\"},\n  {\"family\": \"Qiu\", \"given\": \"Guotao\"},\n  {\"family\": \"Xu\", \"given\": \"Xiao\"},\n  {\"family\": \"Livi\", \"given\": \"Kenneth J. T.\"},\n  {\"family\": \"Oses\", \"given\": \"Corey\"},\n  {\"family\": \"Wuttig\", \"given\": \"Manfred\"}\n ],\n \"issued\": {\"date-parts\": [[2026]]},\n \"container-title\": \"APL Materials\",\n \"volume\": \"14\",\n \"page\": \"121105\",\n \"DOI\": \"10.1063/5.0361237\"\n}",
+      "enw": "%0 Journal Article\n%A Lisfi, Abdellah\n%A Salamanca-Riba, Lourdes G.\n%A Pokharel, Sabin\n%A Qiu, Guotao\n%A Xu, Xiao\n%A Livi, Kenneth J. T.\n%A Oses, Corey\n%A Wuttig, Manfred\n%T Hierarchical Inverted/Normal Cobalt Ferrite Nano-Chessboard\n%J APL Materials\n%V 14\n%P 121105\n%D 2026\n%R 10.1063/5.0361237"
     },
     {
       "status": "published",
