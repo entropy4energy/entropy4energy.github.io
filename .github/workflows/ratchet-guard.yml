@@ -1,0 +1,36 @@
+name: ratchet-guard
+
+# Judges a change with the tests' floors and the ratchet of the base branch, which the change cannot reach.
+# GitHub blocks pull_request_target in public repositories by default since 2026-12-02, so this runs on
+# pull_request, as the pull request has it: a change to this file is a change to the guard, and is reviewed as one.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, ready_for_review, synchronize]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: tree
+          persist-credentials: false
+      - name: Floors of the base branch
+        run: |
+          if [ ! -e base/tests/ratchet.json ]; then
+            echo "the base branch has no floors yet"
+            exit 0
+          fi
+          python3 -B base/tests/ratchet.py check --static --root tree --against base/tests

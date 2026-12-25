@@ -1,0 +1,116 @@
+{
+"cases": {},
+"config": {
+"ci": {
+".github/workflows/build.yaml": [
+"python3 -m unittest discover -s tests -p 'test_release_tree.py' -v",
+"python3 tools/release_tree.py verify dist",
+"needs: [build, release_tests]"
+],
+".github/workflows/ratchet-guard.yml": [
+"  pull_request:\n    branches: [main]\n",
+"check --static --root tree --against base/tests",
+"ref: ${{ github.event.pull_request.base.sha || github.event.before }}"
+],
+".github/workflows/tests.yml": [
+"  pull_request:\n    branches: [main]\n",
+"python3 -B tests/ratchet_run.py discover -s tests -v",
+"python3 -B tests/ratchet.py check ratchet_reports --require site"
+]
+},
+"fixture_roots": [
+"tests"
+],
+"here": "tests",
+"not_fixtures": [
+"tests/ratchet*"
+],
+"runs": {
+"site": {
+"files": [
+"tests/test_*.py"
+],
+"module_prefix": "tests."
+}
+},
+"test_globs": [
+"tests/test_*.py",
+"services/*/tests/test_*.py"
+]
+},
+"exempt": {},
+"fixtures": {},
+"runs": {
+"site": {
+"passed": 51,
+"skipped": []
+}
+},
+"sources": {
+"tests/test_ratchet.py": {
+"checks": 23,
+"functions": 41,
+"skips": 0,
+"tests": {
+"Attacks.test_a_case_added_is_raised_and_holds": 3,
+"Attacks.test_a_case_removed": 0,
+"Attacks.test_a_check_removed": 0,
+"Attacks.test_a_check_removed_from_a_helper": 1,
+"Attacks.test_a_ci_line_removed": 0,
+"Attacks.test_a_file_exempted_by_hand": 0,
+"Attacks.test_a_fixture_changed": 0,
+"Attacks.test_a_fixture_deleted": 0,
+"Attacks.test_a_fixture_raised_by_the_change_fails_against_the_base": 1,
+"Attacks.test_a_floor_lowered_by_hand": 0,
+"Attacks.test_a_gutted_ratchet_does_not_help_against_the_guard": 2,
+"Attacks.test_a_history_begun_again_fails_against_the_base": 0,
+"Attacks.test_a_history_line_changed": 0,
+"Attacks.test_a_loss_written_into_the_floors_fails_against_the_base": 2,
+"Attacks.test_a_new_file_exempted_fails_against_the_base": 0,
+"Attacks.test_a_new_test_outside_the_floors": 0,
+"Attacks.test_a_recorded_case_rewritten": 0,
+"Attacks.test_a_run_of_everything_holds": 1,
+"Attacks.test_a_run_with_no_report": 0,
+"Attacks.test_a_skip_decorator_added": 0,
+"Attacks.test_a_skip_inside_a_test_added": 0,
+"Attacks.test_a_test_failing_in_a_run": 0,
+"Attacks.test_a_test_file_deleted": 0,
+"Attacks.test_a_test_file_outside_the_floors": 0,
+"Attacks.test_a_test_file_that_did_not_run": 0,
+"Attacks.test_a_test_renamed_away": 0,
+"Attacks.test_a_test_replaced_in_the_floors_fails_against_the_base": 1,
+"Attacks.test_a_test_skipped_in_a_run": 0,
+"Attacks.test_a_test_that_did_not_run": 0,
+"Attacks.test_fewer_tests_passed_in_a_run": 0,
+"Attacks.test_floors_raised_over_a_changed_fixture": 0,
+"Attacks.test_floors_raised_over_a_failed_run": 0,
+"Attacks.test_floors_raised_over_a_loss": 0,
+"Attacks.test_floors_raised_over_a_removed_fixture": 0,
+"Attacks.test_floors_raised_without_a_reason": 1,
+"Attacks.test_growth_is_accepted": 2,
+"Attacks.test_node_test_output_is_read": 1,
+"Attacks.test_the_guard_reads_the_base_and_runs_no_code_of_the_change": 2,
+"Attacks.test_the_guard_runs_where_github_allows_it": 2,
+"Attacks.test_the_history_removed": 0,
+"Attacks.test_the_suite_as_it_stands_holds": 1
+}
+},
+"tests/test_release_tree.py": {
+"checks": 13,
+"functions": 10,
+"skips": 0,
+"tests": {
+"ReleaseTests.test_changed_bytes_block_publication": 1,
+"ReleaseTests.test_destination_link_does_not_write_outside_tree": 2,
+"ReleaseTests.test_external_build_link_refused": 1,
+"ReleaseTests.test_failed_build_preserves_old_output": 2,
+"ReleaseTests.test_internal_media_links_survive": 0,
+"ReleaseTests.test_manifest_traversal_refused": 1,
+"ReleaseTests.test_missing_file_blocks_publication": 1,
+"ReleaseTests.test_source_cannot_be_used_as_output": 1,
+"ReleaseTests.test_stale_output_cannot_reappear": 2,
+"ReleaseTests.test_unlisted_file_blocks_publication": 2
+}
+}
+}
+}
